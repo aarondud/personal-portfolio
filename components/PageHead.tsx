@@ -3,23 +3,22 @@ import Head from 'next/head'
 
 import * as config from '@/lib/config'
 import * as types from '@/lib/types'
-
-// import { getSocialImageUrl } from '@/lib/get-social-image-url'
+import { getSocialImageUrl } from '@/lib/get-social-image-url'
 
 export const PageHead: React.FC<
   types.PageProps & {
     title?: string
     description?: string
-    //image?: string
+    image?: string
     url?: string
   }
-> = ({ site, title, description, url }) => {
+> = ({ site, title, description, pageId, image, url }) => {
   const rssFeedUrl = `${config.host}/feed`
 
   title = title ?? site?.name
   description = description ?? site?.description
 
-  //const socialImageUrl = getSocialImageUrl(pageId) || image
+  const socialImageUrl = getSocialImageUrl(pageId) || image
 
   return (
     <Head>
@@ -68,7 +67,7 @@ export const PageHead: React.FC<
         </>
       )}
 
-      {/* {socialImageUrl ? (
+      {socialImageUrl ? (
         <>
           <meta name='twitter:card' content='summary_large_image' />
           <meta name='twitter:image' content={socialImageUrl} />
@@ -76,7 +75,7 @@ export const PageHead: React.FC<
         </>
       ) : (
         <meta name='twitter:card' content='summary' />
-      )} */}
+      )}
 
       {url && (
         <>

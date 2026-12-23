@@ -10,11 +10,11 @@ export default siteConfig({
 
   // basic site info (required)
   name: 'Aaron Dudley',
-  domain: 'temp',
+  domain: 'aarondudley.vercel.app',
   author: 'Aaron Dudley',
 
   // open graph metadata (optional)
-  description: "Aaron Dudley's personal portfolio & website",
+  description: "Aaron Dudley's personal portfolio and website.",
 
   // social usernames (optional)
   //twitter: 'transitive_bs',
