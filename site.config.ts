@@ -63,7 +63,7 @@ export default siteConfig({
     },
     {
       title: 'Experience',
-      pageId: '7123ac93d7de4dbba26ea3fe797fd0bc?pvs=4'
+      pageId: '7123ac93d7de4dbba26ea3fe797fd0bc'
     }
   ]
 })

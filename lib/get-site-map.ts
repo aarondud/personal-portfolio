@@ -27,10 +27,10 @@ const getAllPages = pMemoize(getAllPagesImpl, {
 
 const getPage = async (pageId: string, opts?: any) => {
   console.log('\nnotion getPage', uuidToId(pageId))
+  // Workaround for notion-client 7.4+ infinite loop with database/collection pages
   return notion.getPage(pageId, {
-    kyOptions: {
-      timeout: 30_000
-    },
+    fetchCollections: false,
+    chunkLimit: 50,
     ...opts
   })
 }
@@ -49,7 +49,8 @@ async function getAllPagesImpl(
     rootNotionSpaceId,
     getPage,
     {
-      maxDepth
+      maxDepth,
+      traverseCollections: false
     }
   )
 

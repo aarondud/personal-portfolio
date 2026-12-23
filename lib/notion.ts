@@ -43,7 +43,12 @@ const getNavigationLinkPages = pMemoize(
 )
 
 export async function getPage(pageId: string): Promise<ExtendedRecordMap> {
-  let recordMap = await notion.getPage(pageId)
+  // Workaround for notion-client 7.4+ infinite loop with database/collection pages
+  // (see https://github.com/NotionX/react-notion-x/issues/643)
+  let recordMap = await notion.getPage(pageId, {
+    fetchCollections: false,
+    chunkLimit: 50
+  })
 
   if (navigationStyle !== 'default') {
     // ensure that any pages linked to in the custom navigation header have
