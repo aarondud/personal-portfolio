@@ -12,7 +12,13 @@ const uuid = !!includeNotionIdInUrls
 export const mapPageUrl =
   (site: Site, recordMap: ExtendedRecordMap, searchParams: URLSearchParams) =>
   (pageId = '') => {
-    const pageUuid = parsePageId(pageId, { uuid: true })!
+    const pageUuid = parsePageId(pageId, { uuid: true })
+
+    // Some Notion link targets can be unresolved or non-page IDs; avoid
+    // throwing and fall back to a stable URL instead.
+    if (!pageUuid) {
+      return createUrl(pageId ? `/${pageId}` : '/', searchParams)
+    }
 
     if (uuidToId(pageUuid) === site.rootNotionPageId) {
       return createUrl('/', searchParams)
@@ -27,7 +33,11 @@ export const mapPageUrl =
 export const getCanonicalPageUrl =
   (site: Site, recordMap: ExtendedRecordMap) =>
   (pageId = '') => {
-    const pageUuid = parsePageId(pageId, { uuid: true })!
+    const pageUuid = parsePageId(pageId, { uuid: true })
+
+    if (!pageUuid) {
+      return `https://${site.domain}`
+    }
 
     if (uuidToId(pageId) === site.rootNotionPageId) {
       return `https://${site.domain}`
